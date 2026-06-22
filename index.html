@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WeatherPulse - A stunning real-time weather dashboard featuring glassmorphic designs, instant search, and dynamic weather styling.">
+  <title>WeatherPulse – Real-Time Weather Dashboard</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-default">
+  <div class="background-decor decor-1"></div>
+  <div class="background-decor decor-2"></div>
+  <div class="background-decor decor-3"></div>
+
+  <div class="app-container">
+    <header class="app-header">
+      <div class="logo-area">
+        <i data-lucide="cloud-lightning" class="logo-icon"></i>
+        <h1>Weather<span>Pulse</span></h1>
+      </div>
+    </header>
+
+    <!-- Search Section -->
+    <section class="search-section">
+      <div class="search-bar-wrapper">
+        <i data-lucide="search" class="search-input-icon"></i>
+        <input type="text" id="search-input" placeholder="Search for a city... (e.g. Paris, Tokyo, New York)" autocomplete="off">
+        <button id="btn-search" class="btn btn-search">
+          <span>Search</span>
+          <i data-lucide="arrow-right"></i>
+        </button>
+      </div>
+      
+      <!-- Quick Tags -->
+      <div class="quick-locations">
+        <span>Popular:</span>
+        <button class="quick-tag" data-city="London">London</button>
+        <button class="quick-tag" data-city="New York">New York</button>
+        <button class="quick-tag" data-city="Tokyo">Tokyo</button>
+        <button class="quick-tag" data-city="Sydney">Sydney</button>
+      </div>
+    </section>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">
+      <i data-lucide="alert-circle" class="toast-icon"></i>
+      <span id="toast-message">City not found! Please check spelling.</span>
+    </div>
+
+    <!-- Main Dashboard Body -->
+    <main class="dashboard-grid">
+      <!-- Loading Skeleton (Initially Hidden) -->
+      <div id="loader" class="loader-container hidden">
+        <div class="spinner"></div>
+        <p>Fetching forecast data...</p>
+      </div>
+
+      <!-- Weather Dashboard content -->
+      <div id="weather-content" class="weather-content hidden">
+        <!-- Main Card -->
+        <section class="card main-weather-card">
+          <div class="weather-meta">
+            <div class="location-details">
+              <h2 id="city-name">San Francisco</h2>
+              <span id="country-code" class="country-badge">US</span>
+            </div>
+            <span id="current-date" class="date-label">Monday, 10:30 AM</span>
+          </div>
+
+          <div class="weather-primary">
+            <div class="temp-display">
+              <span id="main-temp">24</span><span class="temp-unit">°C</span>
+            </div>
+            <div class="weather-visual">
+              <div id="weather-icon-wrapper" class="icon-wrapper">
+                <!-- Dynamically loaded SVGs or images -->
+                <i data-lucide="sun" class="weather-illustration sunny"></i>
+              </div>
+              <span id="weather-desc" class="condition-label">Sunny</span>
+            </div>
+          </div>
+          
+          <div class="weather-extremes">
+            <div class="extreme-item">
+              <i data-lucide="arrow-up-right" class="text-warm"></i>
+              <span>High: <strong id="temp-max">26°C</strong></span>
+            </div>
+            <div class="extreme-line"></div>
+            <div class="extreme-item">
+              <i data-lucide="arrow-down-left" class="text-cool"></i>
+              <span>Low: <strong id="temp-min">18°C</strong></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Detailed Stats Grid -->
+        <section class="stats-grid">
+          <!-- Card: Feels Like -->
+          <div class="card stat-card">
+            <div class="stat-icon-wrapper feel">
+              <i data-lucide="thermometer"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Feels Like</span>
+              <h3 id="stat-feels-like" class="stat-value">25°C</h3>
+            </div>
+          </div>
+
+          <!-- Card: Humidity -->
+          <div class="card stat-card">
+            <div class="stat-icon-wrapper humidity">
+              <i data-lucide="droplet"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Humidity</span>
+              <h3 id="stat-humidity" class="stat-value">64%</h3>
+            </div>
+          </div>
+
+          <!-- Card: Wind Speed -->
+          <div class="card stat-card">
+            <div class="stat-icon-wrapper wind">
+              <i data-lucide="wind"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Wind Speed</span>
+              <h3 id="stat-wind" class="stat-value">12 km/h</h3>
+            </div>
+          </div>
+
+          <!-- Card: Pressure -->
+          <div class="card stat-card">
+            <div class="stat-icon-wrapper pressure">
+              <i data-lucide="gauge"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Pressure</span>
+              <h3 id="stat-pressure" class="stat-value">1012 hPa</h3>
+            </div>
+          </div>
+
+          <!-- Card: Visibility -->
+          <div class="card stat-card">
+            <div class="stat-icon-wrapper visibility">
+              <i data-lucide="eye"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Visibility</span>
+              <h3 id="stat-visibility" class="stat-value">10 km</h3>
+            </div>
+          </div>
+
+          <!-- Card: Cloudiness -->
+          <div class="card stat-card">
+            <div class="stat-icon-wrapper clouds">
+              <i data-lucide="cloud"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Cloudiness</span>
+              <h3 id="stat-clouds" class="stat-value">20%</h3>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Welcome / Initial State Card -->
+      <div id="welcome-content" class="welcome-card card">
+        <i data-lucide="cloud-sun" class="welcome-icon"></i>
+        <h2>Welcome to WeatherPulse</h2>
+        <p>Explore real-time weather data for cities around the world. Type a city name in the search bar above or choose a popular suggestion to start.</p>
+        <div class="welcome-tip">
+          <i data-lucide="lightbulb" class="tip-icon"></i>
+          <span>Get live weather details instantly. Try searching for any major city!</span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <p>WeatherPulse &copy; 2026. Made with <i data-lucide="heart" class="heart-icon"></i> for design excellence.</p>
+    </footer>
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="app.js"></script>
+</body>
+</html>
